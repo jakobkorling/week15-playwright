@@ -38,3 +38,9 @@ test("GET /products/{id} returns the correct product", async ({ request }) => {
   expect(productRes.status()).toBe(200);
   expect(product.name).toBe(firstProduct.name);
 });
+
+test("GET /products/does-not-exist returns status 404", async ({ request }) => {
+  const res = await request.get("/products/does-not-exist");
+
+  expect(res.status()).toBe(404);
+});
