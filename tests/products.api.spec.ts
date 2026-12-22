@@ -26,3 +26,15 @@ test("First product has a name and a price", async ({ request }) => {
   expect(firstProduct).toHaveProperty("name");
   expect(firstProduct).toHaveProperty("price");
 });
+
+test("GET /products/{id} returns the correct product", async ({ request }) => {
+  const res = await request.get("/products");
+  const body = await res.json();
+  const firstProduct = body.data[0];
+
+  const productRes = await request.get(`/products/${firstProduct.id}`);
+  const product = await productRes.json();
+
+  expect(productRes.status()).toBe(200);
+  expect(product.name).toBe(firstProduct.name);
+});
